@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: o-tomo-do-heroi
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      VITE_APP_ID: proj_tomo_heroi
+      VITE_APP_TITLE: "O Tomo do Heroi"
+      VITE_APP_LOGO: "https://placehold.co/40x40/8b5cf6/ffffff?text=H"
+      JWT_SECRET: ${JWT_SECRET:-tomo-heroi-jwt-secret-key-2025}
+      PORT: 3000
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000', (r) => {if (r.statusCode !== 200) throw new Error(r.statusCode)})"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - o-tomo-network
+
+networks:
+  o-tomo-network:
+    driver: bridge

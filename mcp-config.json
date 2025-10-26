@@ -1,0 +1,22 @@
+{
+  "name": "O Tomo do Heroi",
+  "description": "Um site interativo para gerenciamento de campanhas e personagens de RPG",
+  "version": "1.0.0",
+  "author": "Manus",
+  "type": "web-application",
+  "runtime": "node",
+  "entry": "dist/index.js",
+  "port": 3000,
+  "build": {
+    "command": "pnpm build",
+    "output": "dist"
+  },
+  "environment": {
+    "NODE_ENV": "production",
+    "VITE_APP_ID": "proj_tomo_heroi",
+    "VITE_APP_TITLE": "O Tomo do Heroi",
+    "VITE_APP_LOGO": "https://placehold.co/40x40/8b5cf6/ffffff?text=H",
+    "JWT_SECRET": "tomo-heroi-jwt-secret-key-2025",
+    "PORT": "3000"
+  }
+}
